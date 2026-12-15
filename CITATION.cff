@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "myeloid-ngs-cohort-pipeline: reproducible analysis of targeted myeloid NGS cohorts"
+version: 1.2.0
+date-released: 2026-11-22
+license: MIT
+repository-code: "https://github.com/mosaabseta/myeloid-ngs-cohort-pipeline"
+authors:
+  - family-names: Agrof
+    given-names: Mosaab
+keywords:
+  - acute myeloid leukaemia
+  - next-generation sequencing
+  - Ion Torrent
+  - variant calling
+  - bioinformatics

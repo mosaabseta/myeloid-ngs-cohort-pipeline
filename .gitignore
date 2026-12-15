@@ -1,0 +1,22 @@
+# Patient data and results: never commit
+*.vcf
+*.vcf.gz
+*.bam
+*.bai
+*.fastq*
+*.maf
+clinical*.csv
+clinical*.xlsx
+results*/
+demo_out*/
+vcf_files/
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+# clinical workbooks and derived patient-level files: never commit
+*.xlsx
+*.xls
+aml_analysis_dataset*.csv
+clean_out*/
