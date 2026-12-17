@@ -66,7 +66,7 @@ from sklearn.model_selection import GridSearchCV, RepeatedStratifiedKFold, Strat
 from sklearn.pipeline import Pipeline  # noqa: E402
 from sklearn.preprocessing import StandardScaler  # noqa: E402
 
-__version__ = "1.2.0"
+__version__ = "1.3.0"
 warnings.filterwarnings("ignore")
 log = logging.getLogger("aml_ml")
 
@@ -312,6 +312,10 @@ def run_classification(df, task, outcome, cfg, dirs, feature_override=None, tag=
                 shap_vals[te] = sv
         log.info("[%s] %s done", tag, name)
     p_mean = {k: v.mean(0) for k, v in oof.items()}
+    # plotting data for make_figures.py (out-of-fold predictions averaged over repeats)
+    pd.DataFrame({"patient_id": d["patient_id"].values if "patient_id" in d else np.arange(len(y)), "y": y,
+                  **{k: v for k, v in p_mean.items()}}).to_csv(
+        os.path.join(dirs["tables"], f"{tag}_oof_predictions.csv"), index=False)
     ref = "ELN 2022 + age"
     rows = []
     for name in models:
@@ -396,6 +400,8 @@ def run_classification(df, task, outcome, cfg, dirs, feature_override=None, tag=
             .sort_values("mean_abs_shap", ascending=False)
         imp["label"] = imp.feature.map(lab)
         imp.to_csv(os.path.join(dirs["tables"], f"{tag}_SHAP_importance.csv"), index=False)
+        pd.DataFrame(shap_vals, columns=fs["full"]).to_csv(os.path.join(dirs["tables"], f"{tag}_SHAP_values.csv"), index=False)
+        Xf.reset_index(drop=True).to_csv(os.path.join(dirs["tables"], f"{tag}_SHAP_feature_values.csv"), index=False)
         shap_out = imp
         plt.figure(figsize=(7, 5.5))
         shap.summary_plot(shap_vals, Xf.rename(columns=lab), show=False, max_display=15, plot_size=None)
@@ -670,6 +676,10 @@ def survival_figures(S, cfg, dirs, best):
                 surv2[f"{col}:{g}"] = float(k.predict(24))
     res["os_24m"] = surv2
     d[["patient_id", "ml_group"]].to_csv(os.path.join(dirs["tables"], "OS_ML_risk_group_assignments.csv"), index=False)
+    # plotting data for make_figures.py
+    d[["patient_id", "os_months", "os_event", "eln2022", "ml_group"]].assign(
+        **{f"risk::{k}": v for k, v in risk.items()}).assign(best_model=best).to_csv(
+        os.path.join(dirs["tables"], "OS_oof_risk.csv"), index=False)
     return res, recl
 
 

@@ -14,3 +14,4 @@ shap>=0.44
 scikit-survival>=0.22
 openpyxl>=3.1
 tabulate>=0.9
+Pillow>=9

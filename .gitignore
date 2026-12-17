@@ -20,3 +20,4 @@ __pycache__/
 *.xls
 aml_analysis_dataset*.csv
 clean_out*/
+figures_journal*/

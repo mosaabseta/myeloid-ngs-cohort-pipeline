@@ -47,6 +47,14 @@ python aml_outcome_ml.py --demo --out results_ml_demo     # synthetic data, no p
 
 Duplicates are decided by hospital file number only (`--match-rule file`, the default); `--match-rule file+name` also flags name look-alikes for review. Patients without a file number are added and listed for manual checking. Civil ID numbers in source registers are never written to outputs.
 
+Journal figures are drawn from the saved results without refitting anything:
+
+```bash
+python make_figures.py --results results_ml --out figures_journal   # Figure1.tif ... Figure6.tif (+ PNG)
+```
+
+The default style follows the Frontiers figure guidelines (85 or 180 mm width, 300 dpi, text at least 8 pt). Width, font size and line widths are constants at the top of the script.
+
 When VCF sample IDs have been linked to patients, pass a gene-level matrix from the NGS pipeline with `--mutation-matrix` (CSV keyed by `patient_id`).
 
 ## Install
@@ -108,7 +116,7 @@ This repository contains code only. Do not commit VCFs, clinical files or result
 
 If you use this software, please cite it (see `CITATION.cff`):
 
-> Agrof M. myeloid-ngs-cohort-pipeline: reproducible analysis of targeted myeloid NGS cohorts (version 1.2.0) [software]. GitHub; 2026. https://github.com/mosaabseta/myeloid-ngs-cohort-pipeline
+> Agrof M. myeloid-ngs-cohort-pipeline: reproducible analysis of targeted myeloid NGS cohorts (version 1.3.0) [software]. GitHub; 2026. https://github.com/mosaabseta/myeloid-ngs-cohort-pipeline
 
 ## License
 

@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "myeloid-ngs-cohort-pipeline: reproducible analysis of targeted myeloid NGS cohorts"
-version: 1.2.0
+version: 1.3.0
 date-released: 2026-11-22
 license: MIT
 repository-code: "https://github.com/mosaabseta/myeloid-ngs-cohort-pipeline"

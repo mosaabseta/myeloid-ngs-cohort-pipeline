@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0 (2026-12-17)
+
+- New `make_figures.py`: journal-ready figures (Frontiers specification: 85 or 180 mm wide, 300 dpi at final size, RGB TIFF with LZW compression plus PNG, text at least 8 pt, data lines 2 pt, panel labels (A), (B), (C) in the margin, colour-blind-safe palette, numbers at risk under Kaplan-Meier curves). It redraws from saved results and refits nothing, so figures always match the reported numbers.
+- `aml_outcome_ml.py` now also saves the data behind each figure: out-of-fold predictions per model (`*_oof_predictions.csv`), SHAP values and the matching predictor values (`*_SHAP_values.csv`, `*_SHAP_feature_values.csv`) and out-of-fold survival risk scores with risk groups (`OS_oof_risk.csv`). Models, random seeds and all reported results are unchanged (verified against the 1.2.0 outputs).
+
 ## 1.2.0 (2026-11-27)
 
 - `aml_outcome_ml.py`: every ML classifier is now also reported after recalibration (`--calibrate sigmoid|isotonic|none`, default Platt scaling). The map is fitted on held-out predictions from a 3-fold split inside each outer training fold, so the outer test data are never used. A new figure compares calibration before and after.
